@@ -1,10 +1,19 @@
 {
-  "notes": "Site profile: the recipe at tp4-ring on the stock 4 KiB kernel (7.0.0-1025-nvidia, no memory saver), with control traffic on the ring0 node addresses (10.10.100.x) because the nodes have no wired management network. Start it with --unqualified-shape. It follows the 1214 recipe (DeepSeek-V4.1-Flash-1214, stock model only while no 1214 GLP vector is configured) and uses the promoted upstream lock.",
+  "notes": "Site profile: the recipe at tp4-ring on the stock 4 KiB kernel (7.0.0-1025-nvidia, no memory saver), with control traffic on the ring0 node addresses (10.10.100.x) because the nodes have no wired management network. Start it with --unqualified-shape. It follows the 1214 recipe (DeepSeek-V4.1-Flash-1214) with msuiche's 1214 L1-30 GLP spec-3 steering vector serving deepseek-v4.1-flash-weightless beside the stock model, and uses the promoted upstream lock.",
   "extends": {
     "config": "config/cluster.json",
     "shape": "tp4-ring"
   },
   "set": {
+    "glp": {
+      "served_model_name": "deepseek-v4.1-flash-weightless",
+      "alpha": 1.0,
+      "repo": "msuiche/DeepSeek-V4.1-Flash-1214-msuiche-cyber-GLP-L40",
+      "revision": "6f87d6a03d17a0adbb3cfdfb901d3d979d974fd2",
+      "file": "glp.dsv41-flash-1214-GLP-40-L1-30.gguf",
+      "sha256": "8361f1d18f88040a51b604b7c756559f3c4aae9b8f68faabad5f44bd17a6b633",
+      "notes": "GLP spec-3 vector for v41-flash-1214 (layers L1-30, alpha_default 1.0; gated repo). Served at alpha 1.0; stock name beside it is unchanged."
+    },
     "host": {
       "home": "/home/ifioravanti",
       "kernel": {
